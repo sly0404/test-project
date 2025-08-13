@@ -9,11 +9,14 @@ import java.util.Objects;
 /**
  * The user domain object.
  */
-public class User {
+public class User
+{
     public String name;
     Address address;
     private List<Purchase> purchases = new ArrayList<>();
-    public void setAddress (String road, String postcode, String country) {
+
+    public void setAddress (String road, String postcode, String country)
+    {
         if(postcode == null || postcode.isBlank()) {
             throw new IllegalArgumentException("Postcode cannot be blank");
         }
@@ -23,28 +26,45 @@ public class User {
         this.address = new Address(road, country, postcode);
     }
 
-    public void addPurchase(String id, LocalDate purchaseDate, Float price, Integer quantity) {
+    public void addPurchase(String id, LocalDate purchaseDate, Float price, Integer quantity)
+    {
         this.purchases.add(new Purchase(id, purchaseDate, price, quantity));
     }
-    private record Address (String road, String country, String postcode) {}
-    public record Purchase(String id, LocalDate purchaseDate, Float price, Integer quantity) {}
-    public List<Purchase> getPurchases() {
+
+    private record Address(String road, String country, String postcode)
+    {
+
+    }
+
+    public record Purchase(String id, LocalDate purchaseDate, Float price, Integer quantity)
+    {
+
+    }
+
+    public List<Purchase> getPurchases()
+    {
         return purchases;
     }
-    public String getName() {
+
+    public String getName()
+    {
         return name;
     }
-    public Address getAddress() {
+
+    public Address getAddress()
+    {
         return address;
     }
 
     @Override
-    public boolean equals(Object o) {
+    public boolean equals(Object o)
+    {
        return o.getClass().equals(this.getClass());
     }
 
     @Override
-    public int hashCode() {
+    public int hashCode()
+    {
         return Address.class.hashCode();
     }
 }

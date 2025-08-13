@@ -11,7 +11,8 @@ import java.util.UUID;
 import java.util.stream.Collectors;
 
 @Service
-public class UserService {
+public class UserService
+{
 
     final UserRepository re;
 
@@ -38,7 +39,8 @@ public class UserService {
         return nU;
     }
 
-    public void deleteUserPurchase(String userName, String id) {
+    public void deleteUserPurchase(String userName, String id)
+    {
         User user = re.getUser(userName);
         User.Purchase toDelete = null;
         for (User.Purchase purchase : user.getPurchases()) {
@@ -50,7 +52,8 @@ public class UserService {
         re.save(user);
     }
 
-    public User addPurchase(String userName, LocalDate date, Float price, Integer qty) {
+    public User addPurchase(String userName, LocalDate date, Float price, Integer qty)
+    {
         User usr = re.getUser(userName);
         usr.addPurchase(UUID.randomUUID().toString(), date, price, qty);
         re.save(usr);

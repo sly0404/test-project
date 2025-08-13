@@ -8,12 +8,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Service
-public class MockUserRepository implements UserRepository {
-
+public class MockUserRepository implements UserRepository
+{
 
     private final List<User> users = new ArrayList<>();
 
-    public MockUserRepository () {
+    public MockUserRepository ()
+    {
         for (int i = 0; i <10; i++) {
             User user = new User();
             user.setAddress("a" + i, "b" + i, "c" + i );
@@ -23,17 +24,20 @@ public class MockUserRepository implements UserRepository {
 
 
     @Override
-    public List<User> getAll() {
+    public List<User> getAll()
+    {
         return null;
     }
 
     @Override
-    public void save(User nU) {
+    public void save(User nU)
+    {
         users.add(nU);
     }
 
     @Override
-    public User getUser(String userName) {
+    public User getUser(String userName)
+    {
         return users.stream().filter(user -> user.getName().equals(userName)).findFirst().orElse(null);
     }
 }

@@ -20,7 +20,8 @@ import java.util.concurrent.ThreadPoolExecutor;
  * Controller for Users.
  */
 @Controller("/users")
-public class UserController {
+public class UserController
+{
 
     private final UserService service;
     private ThreadPoolExecutor executor = ExecutorServiceUtil.newThreadPoolExecutor();
@@ -30,7 +31,8 @@ public class UserController {
      *
      * @param userService
      */
-    public UserController(UserService service) {
+    public UserController(UserService service)
+    {
         this.service = service;
     }
 
@@ -39,7 +41,8 @@ public class UserController {
      *
      * @return the list of users.
      */
-    public Page<User> list() {
+    public Page<User> list()
+    {
         List<User> users = service.listAll();
         Page<User> page = new PageImpl<>(users.stream().sorted(Comparator.comparing(User::getName))
                 .limit(5).toList(), Pageable.ofSize(5), 5);
@@ -56,10 +59,13 @@ public class UserController {
      * @return
      */
     @PostMapping("/")
-    public User create(String name, String road, String postcode, String country) {
-        try {
+    public User create(String name, String road, String postcode, String country)
+    {
+        try
+        {
             return service.insert(name, road, postcode, country);
-        } catch (IllegalAccessException e) {
+        }
+        catch (IllegalAccessException e) {
         }
         return null;
     }
@@ -71,7 +77,8 @@ public class UserController {
      * @return the User. Can be null.
      */
     @PostMapping("/{name}")
-    public User getByName(@RequestParam String name) throws ExecutionException, InterruptedException {
+    public User getByName(@RequestParam String name) throws ExecutionException, InterruptedException
+    {
 
         return executor.submit(() -> service.listAll().stream()
                 .filter(u ->name.equals(u.getName())).findFirst().get()).get();
